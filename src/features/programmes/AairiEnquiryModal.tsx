@@ -11,14 +11,52 @@ interface AairiEnquiryModalProps {
 export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [formData, setFormData] = useState({
+    fullName: '',
+    agribusinessName: '',
+    valueChainFocus: '',
+    email: '',
+    phoneNumber: '',
+    stateOrLocation: '',
+  })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
+    setError(null)
+
+    try {
+      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
+      const response = await fetch(`${apiBase}/acl/aairi-eoi`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      const result = await response.json()
+      if (!response.ok || !result.success) {
+        throw new Error(result?.error?.message || 'Unable to register Expression of Interest.')
+      }
+
       setSubmitted(true)
-    }, 1000)
+      setFormData({
+        fullName: '',
+        agribusinessName: '',
+        valueChainFocus: '',
+        email: '',
+        phoneNumber: '',
+        stateOrLocation: '',
+      })
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'An error occurred while submitting. Please try again.'
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -27,6 +65,7 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
       onClose={() => {
         onClose()
         setSubmitted(false)
+        setError(null)
       }}
       title="AAIRI Expression of Interest (EOI)"
       subtitle="Register your interest for the Adesewa Agribusiness Investment Readiness Initiative."
@@ -53,6 +92,12 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
             * Note: Programme dates, locations, and bootcamp logistics for the proposed 400-participant cohort remain subject to confirmation. Submitting this form expresses interest only.
           </div>
 
+          {error && (
+            <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-300 text-xs">
+              {error}
+            </div>
+          )}
+
           <div>
             <label className="block text-xs font-semibold text-[#245240] dark:text-[#7bb173] mb-1">
               Contact Full Name
@@ -60,6 +105,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
             <input
               required
               type="text"
+              value={formData.fullName}
+              onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
               placeholder="e.g. Samuel Adekunle"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
             />
@@ -73,6 +120,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
               <input
                 required
                 type="text"
+                value={formData.agribusinessName}
+                onChange={(e) => setFormData((prev) => ({ ...prev, agribusinessName: e.target.value }))}
                 placeholder="e.g. Apex Agri Solutions"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
               />
@@ -84,6 +133,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
               <input
                 required
                 type="text"
+                value={formData.valueChainFocus}
+                onChange={(e) => setFormData((prev) => ({ ...prev, valueChainFocus: e.target.value }))}
                 placeholder="e.g. Rice, Poultry, Cassava, Horticulture"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
               />
@@ -98,6 +149,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
               <input
                 required
                 type="email"
+                value={formData.email}
+                onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                 placeholder="samuel@apexagri.ng"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
               />
@@ -109,6 +162,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
               <input
                 required
                 type="tel"
+                value={formData.phoneNumber}
+                onChange={(e) => setFormData((prev) => ({ ...prev, phoneNumber: e.target.value }))}
                 placeholder="+234 803 000 0000"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
               />
@@ -122,6 +177,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
             <input
               required
               type="text"
+              value={formData.stateOrLocation}
+              onChange={(e) => setFormData((prev) => ({ ...prev, stateOrLocation: e.target.value }))}
               placeholder="e.g. Ekiti, Ondo, Oyo, Kaduna, etc."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#dce3df] dark:border-[#24362c] bg-[#f8faf8] dark:bg-[#101713] text-[#141716] dark:text-white placeholder-[#93a29b] dark:placeholder-[#5c7066] text-sm focus:border-[#359540] dark:focus:border-[#4ade80] focus:outline-none"
             />

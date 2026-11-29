@@ -57,7 +57,7 @@ export const PartnersPage: React.FC = () => {
             subtitle="Adesewa Concept Ltd collaborates with accredited government institutions, international trade councils, and technology leaders to build resilient African agribusiness value chains."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             {STRATEGIC_PARTNERS.map((partner) => (
               <div
                 key={partner.id}
@@ -105,6 +105,27 @@ export const PartnersPage: React.FC = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {partner.profile && (
+                    <details className="mt-4 pt-3 border-t border-[#dce3df]/70 dark:border-[#22332b] group">
+                      <summary className="cursor-pointer text-xs font-semibold text-[#359540] dark:text-[#4ade80] hover:underline list-none flex items-center justify-between">
+                        <span>View Full Partner Profile &amp; Credentials</span>
+                        <span className="text-[10px] font-normal text-[#4a5751] dark:text-[#9bb0a4] group-open:hidden">+ Expand</span>
+                        <span className="text-[10px] font-normal text-[#4a5751] dark:text-[#9bb0a4] hidden group-open:inline">− Collapse</span>
+                      </summary>
+                      <div className="mt-3 space-y-2.5 text-xs text-[#4a5751] dark:text-[#a8b8b0] leading-relaxed">
+                        {partner.profile.address && (
+                          <p><strong className="text-[#245240] dark:text-white">Address:</strong> {partner.profile.address}</p>
+                        )}
+                        <p><strong className="text-[#245240] dark:text-white">Training:</strong> {partner.profile.training}</p>
+                        <p><strong className="text-[#245240] dark:text-white">Consulting:</strong> {partner.profile.consulting}</p>
+                        <p><strong className="text-[#245240] dark:text-white">Success:</strong> {partner.profile.success}</p>
+                        <p><strong className="text-[#245240] dark:text-white">Skills &amp; Speaking:</strong> {partner.profile.skills}</p>
+                        <p><strong className="text-[#245240] dark:text-white">Awards:</strong> {partner.profile.awards}</p>
+                        <p><strong className="text-[#245240] dark:text-white">Education:</strong> {partner.profile.education}</p>
+                      </div>
+                    </details>
+                  )}
                 </div>
               </div>
             ))}

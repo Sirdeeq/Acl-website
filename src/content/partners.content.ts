@@ -1,13 +1,24 @@
+export interface PartnerProfile {
+  address?: string
+  training: string
+  consulting: string
+  success: string
+  skills: string
+  awards: string
+  education: string
+}
+
 export interface StrategicPartner {
   id: string
   name: string
   fullName: string
   role: string
-  category: 'Technology' | 'Institutional' | 'International Trade'
+  category: 'Technology' | 'Institutional' | 'International Trade' | 'Training & Consulting'
   logo: string
   regOrLocation?: string
   description: string
   highlights: string[]
+  profile?: PartnerProfile
 }
 
 export const STRATEGIC_PARTNERS: StrategicPartner[] = [
@@ -58,6 +69,37 @@ export const STRATEGIC_PARTNERS: StrategicPartner[] = [
       'Bilateral commercial networks & investment forums',
       'Diaspora capital mobilization for agricultural value chains',
     ],
+  },
+  {
+    id: 'morrison-group',
+    name: 'Morrison Group LLC',
+    fullName: 'Morrison Group LLC',
+    role: 'Training, Business Consulting & Trade Partner',
+    category: 'Training & Consulting',
+    logo: '/branding/partners/morrison-group.png',
+    regOrLocation: 'Derby, CT, USA',
+    description:
+      'Morrison Group LLC is a diversified company with interests in agriculture, training, hair care, and business consulting, forging stronger business and cultural relationships between the United States and fast-growing African markets.',
+    highlights: [
+      'In-person seminars & virtual executive/youth training (20+ years experience)',
+      'U.S.–Africa trade missions & export representation (Ghana, Nigeria, Kenya, Botswana, South Africa)',
+      'ACBC Award for Entrepreneurship (2017) & WorkPlace Program Partner of the Year (2013–2015)',
+    ],
+    profile: {
+      address: '101 Elizabeth Street, Derby, CT 06418, USA',
+      training:
+        'Whether you want to hold in-person seminars for new staff or hold online training sessions, the Morrison Group has you covered. Projects have ranged from inner-city youth programs and university engagements to C-level training, delivered on-site or virtually.',
+      consulting:
+        'Morrison Group LLC is a diversified company with interests in agriculture, training, hair care, and business consulting. Mr. Morrison initially traveled to Ghana, Burkina Faso, and Nigeria as a member of the African & Caribbean Business Council sponsored trade mission starting in 2012, and has since traveled to Kenya, Swaziland, Botswana, and South Africa individually and with sponsored trade groups to forge stronger U.S.–Africa business and cultural relationships.',
+      success:
+        'Recent successes in Africa include establishing hair care product and bed linen distribution. Morrison Group represents American-based clients seeking to export to African markets across telecommunications, designer footwear, food, and alcoholic beverages, backed by 20+ years of experience in sales, marketing, customer service, leadership, and entrepreneurship.',
+      skills:
+        'Experienced domestic and international speaker, panel member, and lecturer—including “Africa & Its Emerging Markets” at Colgate University, FHI360 Entrepreneurship and Mentoring Conference (Gaborone, Botswana), Housatonic Community College, The WorkPlace, Inc., Health CareeRx Academy, Manchester Community College, NASAP Conference, Fairfield University, Central Connecticut State University, INROADS, AmeriCorps, The Hotchkiss School, New England Tour of Success, and Kingswood Oxford School.',
+      awards:
+        'The WorkPlace Inc. (Bridgeport, Connecticut, USA) Program Partner of the Year (2013, 2014, 2015) and African & Caribbean Business Council (Philadelphia, Pennsylvania, USA) Award for Entrepreneurship (2017).',
+      education:
+        'Bachelor of Arts degree in Economics from Colgate University, USA.',
+    },
   },
 ]
 

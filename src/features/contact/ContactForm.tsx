@@ -50,12 +50,26 @@ export const ContactForm: React.FC<ContactFormProps> = ({ defaultCategory }) => 
     setSubmissionError(null)
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200))
-      console.log('ACL Contact Inquiry Received:', data)
+      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
+      const response = await fetch(`${apiBase}/acl/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      const result = await response.json()
+      if (!response.ok || !result.success) {
+        throw new Error(result?.error?.message || 'Unable to submit your inquiry.')
+      }
+
       setIsSubmitted(true)
       reset()
-    } catch {
-      setSubmissionError('An error occurred while submitting your message. Please reach out directly via phone or email.')
+    } catch (err) {
+      setSubmissionError(
+        err instanceof Error
+          ? err.message
+          : 'An error occurred while submitting your message. Please reach out directly via phone or email.'
+      )
     } finally {
       setIsSubmitting(false)
     }

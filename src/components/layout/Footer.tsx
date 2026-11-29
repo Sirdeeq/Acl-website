@@ -48,13 +48,27 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
             {/* Col 1: Brand & Contact Credentials */}
             <div className="lg:col-span-2 space-y-6">
-              <Link to="/" className="inline-block">
-                <img
-                  src="/branding/logo-white.png"
-                  alt="Adesewa Concept Ltd"
-                  className="h-12 w-auto object-contain"
-                />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link to="/" className="inline-block">
+                  <img
+                    src="/branding/logo-white.png"
+                    alt="Adesewa Concept Ltd"
+                    className="h-12 w-auto object-contain"
+                  />
+                </Link>
+                <span className="h-8 w-px bg-white/20 hidden sm:inline-block" aria-hidden="true" />
+                <Link
+                  to="/programmes/aairi"
+                  className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 shadow-sm hover:opacity-95 transition-opacity"
+                  aria-label="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                >
+                  <img
+                    src="/branding/aairi-logo.jpeg"
+                    alt="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                    className="h-9 w-auto object-contain"
+                  />
+                </Link>
+              </div>
               <p className="text-sm text-[#e2e7e4] leading-relaxed max-w-sm">
                 Adesewa Concept Ltd (ACL) provides strategic and operational management support to agribusiness owners, bridging the gaps between farmers and capital, capability, and markets.
               </p>

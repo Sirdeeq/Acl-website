@@ -365,9 +365,18 @@ export const HomePage: React.FC = () => {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
             <div className="lg:col-span-7 space-y-4">
-              <Badge variant="sand" size="md" className="bg-white/10 text-white border-white/20">
-                Flagship Programme
-              </Badge>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm">
+                  <img
+                    src="/branding/aairi-logo.jpeg"
+                    alt="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                    className="h-10 sm:h-12 w-auto object-contain"
+                  />
+                </div>
+                <Badge variant="sand" size="md" className="bg-white/10 text-white border-white/20">
+                  Flagship Programme
+                </Badge>
+              </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight">
                 African Agribusiness Investment Readiness and Recognition Initiative (AAIRI)
               </h2>
@@ -378,8 +387,8 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-5 rounded-2xl overflow-hidden shadow-xl border border-white/15 aspect-16/9">
               <img
-                src="/images/programmes/aairi-bootcamp.jpg"
-                alt="Agribusiness capacity building bootcamp in session"
+                src="/images/programmes/aairi-walking-boots.jpg"
+                alt="African agribusiness farmer stepping forward in investment-readiness boots"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -656,7 +665,7 @@ export const HomePage: React.FC = () => {
             subtitle="Adesewa Concept Ltd collaborates with institutional bodies, transatlantic trade councils, and enterprise technology innovators to build resilient African agribusiness value chains."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 mb-12">
             {STRATEGIC_PARTNERS.map((partner) => (
               <div
                 key={partner.id}

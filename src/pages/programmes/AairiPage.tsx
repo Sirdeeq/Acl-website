@@ -23,12 +23,16 @@ export const AairiPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm border border-[#dce3df]">
+                  <img
+                    src="/branding/aairi-logo.jpeg"
+                    alt="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                    className="h-11 sm:h-13 w-auto object-contain"
+                  />
+                </div>
                 <Badge variant="green" size="md">
                   Flagship Initiative
                 </Badge>
-                <span className="text-xs font-semibold text-[#359540] dark:text-[#7bb173]">
-                  Adesewa Agribusiness Investment Readiness Initiative
-                </span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#245240] dark:text-white leading-tight">
@@ -61,8 +65,8 @@ export const AairiPage: React.FC = () => {
             <div className="lg:col-span-5 rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 dark:border-[#22332b] aspect-4/3">
               <img
                 src={AAIRI_PROGRAMME.imageSrc}
-                alt="AAIRI Bootcamp and deal forums"
-                className="w-full h-full object-cover"
+                alt="African agribusiness farmer stepping forward in investment-readiness boots"
+                className="w-full h-full object-cover object-[78%_center]"
               />
             </div>
           </div>

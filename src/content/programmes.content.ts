@@ -6,7 +6,7 @@ export const AAIRI_PROGRAMME = {
   tagline: 'Empowering African Agribusinesses with Capability, Capital Readiness, and Investor Access',
   summary:
     'AAIRI is ACL’s flagship programme, designed to help agribusinesses develop their capabilities, strengthen investment readiness and engage with relevant investors and partners.',
-  imageSrc: '/images/programmes/aairi-bootcamp.jpg',
+  imageSrc: '/images/programmes/aairi-walking-boots.jpg',
   objectives: [
     'Profile and audit high-potential agribusinesses across diverse agricultural value chains.',
     'Strengthen enterprise management, financial governance, and operational records.',
@@ -41,7 +41,7 @@ export const AAIRI_PROGRAMME = {
       ],
       statusNote:
         'Programme planning includes a proposed bootcamp for 400 participants. Sponsorship and technical partnership development are ongoing, with delivery arrangements, dates and locations subject to confirmation.',
-      imageSrc: '/images/programmes/aairi-bootcamp.jpg',
+      imageSrc: '/images/programmes/aairi-walking-boots.jpg',
     },
     {
       phase: 3,
