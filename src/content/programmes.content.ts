@@ -114,7 +114,7 @@ export const AVC_COMMUNITY = {
     {
       title: 'AVC Learning Programme',
       description:
-        'Planned annual programme running from November 2026 to October 2027, combining value-chain-specific capacity building with bi-weekly WhatsApp learning and engagement activities tailored to members’ operational needs.',
+        'Planned annual programme running from December 2026 to October 2027, combining value-chain-specific capacity building with bi-weekly WhatsApp learning and engagement activities tailored to members’ operational needs.',
       icon: 'BookOpen',
     },
     {
