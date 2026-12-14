@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
+import { ServerReadinessBanner } from '@/components/ui/ServerReadinessBanner'
 import { CheckCircle2, Send, Loader2 } from 'lucide-react'
+import { submissionButtonLabel, useProtectedSubmission } from '@/hooks/useProtectedSubmission'
 
 interface AairiEnquiryModalProps {
   isOpen: boolean
@@ -10,7 +12,7 @@ interface AairiEnquiryModalProps {
 
 export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const { runProtected, submitting: loading, ready, status, retry } = useProtectedSubmission()
   const [error, setError] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     fullName: '',
@@ -23,39 +25,43 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
     setError(null)
+    if (!ready) {
+      void retry()
+      return
+    }
 
     try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
-      const response = await fetch(`${apiBase}/acl/aairi-eoi`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const result = await runProtected(async () => {
+        const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
+        const response = await fetch(`${apiBase}/acl/aairi-eoi`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        })
+        const payload = await response.json()
+        if (!response.ok || !payload.success) {
+          throw new Error(payload?.error?.message || 'Unable to register Expression of Interest.')
+        }
+        return payload
       })
-
-      const result = await response.json()
-      if (!response.ok || !result.success) {
-        throw new Error(result?.error?.message || 'Unable to register Expression of Interest.')
+      if (result) {
+        setSubmitted(true)
+        setFormData({
+          fullName: '',
+          agribusinessName: '',
+          valueChainFocus: '',
+          email: '',
+          phoneNumber: '',
+          stateOrLocation: '',
+        })
       }
-
-      setSubmitted(true)
-      setFormData({
-        fullName: '',
-        agribusinessName: '',
-        valueChainFocus: '',
-        email: '',
-        phoneNumber: '',
-        stateOrLocation: '',
-      })
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
           : 'An error occurred while submitting. Please try again.'
       )
-    } finally {
-      setLoading(false)
     }
   }
 
@@ -184,7 +190,8 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
             />
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 space-y-3">
+            <ServerReadinessBanner readyMessage="Submission service is ready. You can now register your interest." />
             <Button
               type="submit"
               variant="primary"
@@ -199,7 +206,7 @@ export const AairiEnquiryModal: React.FC<AairiEnquiryModalProps> = ({ isOpen, on
                 )
               }
             >
-              {loading ? 'Submitting...' : 'Register Expression of Interest'}
+              {submissionButtonLabel(ready, status, loading, 'Register Expression of Interest')}
             </Button>
           </div>
         </form>

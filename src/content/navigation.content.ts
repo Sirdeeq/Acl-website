@@ -5,8 +5,10 @@ export const OFFICIAL_CONTACT_INFO = {
   abbreviation: 'ACL',
   primaryPhone: '+234 803 349 8179',
   secondaryPhone: '+234 913 078 3287',
+  phones: ['+234 803 349 8179', '+234 913 078 3287', '+254 704 359254'],
   primaryEmail: 'adesewaconcept@gmail.com',
   websiteDomain: 'www.aairi.africa',
+  aairiUrl: 'https://www.aairi.africa',
   whatsappNumber: '+2348033498179',
   whatsappUrl: 'https://wa.me/2348033498179?text=Hello%20Adesewa%20Concept%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20services%20and%20programmes.',
   whatsappGroupUrl: 'https://chat.whatsapp.com/invite/ADESWACONCEPT-AVC-COMMUNITY',
@@ -105,6 +107,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     title: 'Programmes & Community',
     links: [
       { label: 'AAIRI Investment Readiness', href: '/programmes/aairi' },
+      { label: 'aairi.africa', href: 'https://www.aairi.africa', isExternal: true },
       { label: 'AVC Community (2,000+)', href: '/avc-community' },
       { label: 'State Coordinator Network (19 States)', href: '/avc-community#state-network' },
       { label: 'AVC Learning Programme (2026-2027)', href: '/avc-community#learning-programme' },

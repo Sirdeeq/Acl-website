@@ -35,13 +35,24 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
       <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-[#f0f3f1] dark:bg-[#0e1411] shadow-2xl flex flex-col z-10 overflow-hidden border-l border-[#dce3df] dark:border-[#1d2923]">
         {/* Drawer Header */}
         <div className="flex items-center justify-between p-5 border-b border-[#dce3df] dark:border-[#1d2923] bg-white/70 dark:bg-[#141d18]">
-          <Link to="/" onClick={onClose} className="inline-block">
-            <img
-              src={isDark ? '/branding/logo-white.png' : '/branding/logo-primary.png'}
-              alt="Adesewa Concept Ltd"
-              className="h-9 w-auto object-contain"
-            />
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link to="/" onClick={onClose} className="inline-block">
+              <img
+                src={isDark ? '/branding/logo-white.png' : '/branding/logo-primary.png'}
+                alt="Adesewa Concept Ltd"
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
+            <a
+              href={OFFICIAL_CONTACT_INFO.aairiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-[#dce3df]"
+              aria-label="AAIRI website — aairi.africa"
+            >
+              <img src="/branding/aairi-logo.jpeg" alt="AAIRI" className="h-8 w-auto object-contain" />
+            </a>
+          </div>
           <button
             onClick={onClose}
             className="p-2 text-[#4a5751] dark:text-[#a1b3aa] hover:text-[#141716] dark:hover:text-white rounded-full hover:bg-white/60 dark:hover:bg-[#1c2923]"
@@ -144,12 +155,14 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
           </a>
 
           <div className="pt-2 text-center text-xs text-[#4a5751] dark:text-[#94a89e] space-y-1">
-            <div className="flex items-center justify-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#359540]" />
-              <a href={`tel:${OFFICIAL_CONTACT_INFO.primaryPhone}`} className="hover:underline">
-                {OFFICIAL_CONTACT_INFO.primaryPhone}
-              </a>
-            </div>
+            {OFFICIAL_CONTACT_INFO.phones.map((phone) => (
+              <div key={phone} className="flex items-center justify-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#359540]" />
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:underline">
+                  {phone}
+                </a>
+              </div>
+            ))}
             <div className="flex items-center justify-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#359540]" />
               <a href={`mailto:${OFFICIAL_CONTACT_INFO.primaryEmail}`} className="hover:underline">

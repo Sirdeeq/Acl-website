@@ -5,7 +5,9 @@ import { z } from 'zod'
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import { INQUIRY_CATEGORIES } from '@/data/inquiryCategories'
 import { Button } from '@/components/ui/Button'
+import { ServerReadinessBanner } from '@/components/ui/ServerReadinessBanner'
 import { OFFICIAL_CONTACT_INFO } from '@/content/navigation.content'
+import { submissionButtonLabel, useProtectedSubmission } from '@/hooks/useProtectedSubmission'
 
 const contactSchema = z.object({
   fullName: z.string().min(2, 'Full name is required (minimum 2 characters)'),
@@ -28,7 +30,7 @@ interface ContactFormProps {
 }
 
 export const ContactForm: React.FC<ContactFormProps> = ({ defaultCategory }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { runProtected, submitting: isSubmitting, ready, status, retry } = useProtectedSubmission()
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submissionError, setSubmissionError] = useState<string | null>(null)
 
@@ -46,32 +48,36 @@ export const ContactForm: React.FC<ContactFormProps> = ({ defaultCategory }) => 
   })
 
   const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true)
     setSubmissionError(null)
+    if (!ready) {
+      void retry()
+      return
+    }
 
     try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
-      const response = await fetch(`${apiBase}/acl/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      const result = await runProtected(async () => {
+        const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1'
+        const response = await fetch(`${apiBase}/acl/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        })
+        const payload = await response.json()
+        if (!response.ok || !payload.success) {
+          throw new Error(payload?.error?.message || 'Unable to submit your inquiry.')
+        }
+        return payload
       })
-
-      const result = await response.json()
-      if (!response.ok || !result.success) {
-        throw new Error(result?.error?.message || 'Unable to submit your inquiry.')
+      if (result) {
+        setIsSubmitted(true)
+        reset()
       }
-
-      setIsSubmitted(true)
-      reset()
     } catch (err) {
       setSubmissionError(
         err instanceof Error
           ? err.message
           : 'An error occurred while submitting your message. Please reach out directly via phone or email.'
       )
-    } finally {
-      setIsSubmitting(false)
     }
   }
 
@@ -267,7 +273,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ defaultCategory }) => 
         )}
       </div>
 
-      {/* Submit Button */}
+      <ServerReadinessBanner readyMessage="Submission service is ready. You can now submit your inquiry." />
       <Button
         type="submit"
         variant="primary"
@@ -282,7 +288,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ defaultCategory }) => 
           )
         }
       >
-        {isSubmitting ? 'Transmitting Inquiry...' : 'Submit Official Inquiry'}
+        {submissionButtonLabel(ready, status, isSubmitting, 'Submit Official Inquiry')}
       </Button>
     </form>
   )

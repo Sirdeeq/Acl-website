@@ -73,12 +73,15 @@ export const ContactPage: React.FC = () => {
                     <Phone className="w-5 h-5 text-[#7bb173] shrink-0 mt-0.5" />
                     <div>
                       <span className="text-xs text-[#bbdecc] block">Telephone Lines:</span>
-                      <a href={`tel:${OFFICIAL_CONTACT_INFO.primaryPhone}`} className="hover:text-white font-medium block">
-                        {OFFICIAL_CONTACT_INFO.primaryPhone}
-                      </a>
-                      <a href={`tel:${OFFICIAL_CONTACT_INFO.secondaryPhone}`} className="hover:text-white font-medium block">
-                        {OFFICIAL_CONTACT_INFO.secondaryPhone}
-                      </a>
+                      {OFFICIAL_CONTACT_INFO.phones.map((phone) => (
+                        <a
+                          key={phone}
+                          href={`tel:${phone.replace(/\s+/g, '')}`}
+                          className="hover:text-white font-medium block"
+                        >
+                          {phone}
+                        </a>
+                      ))}
                     </div>
                   </div>
 

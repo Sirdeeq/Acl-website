@@ -459,6 +459,15 @@ export const HomePage: React.FC = () => {
               >
                 Read Full Details
               </Button>
+              <a
+                href="https://www.aairi.africa"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-[#245240] hover:opacity-95"
+              >
+                <img src="/branding/aairi-logo.jpeg" alt="" className="h-7 w-7 rounded object-cover" />
+                aairi.africa
+              </a>
             </div>
           </div>
         </Container>

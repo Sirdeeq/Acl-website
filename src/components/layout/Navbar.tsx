@@ -7,7 +7,6 @@ import {
   Phone,
   Mail,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react'
 import { MAIN_NAV_ITEMS, OFFICIAL_CONTACT_INFO } from '@/content/navigation.content'
 import { Button } from '@/components/ui/Button'
@@ -43,14 +42,17 @@ export const Navbar: React.FC = () => {
       {/* Top Utility Bar with Theme Switcher at the Top */}
       <div className="bg-[#141716] dark:bg-[#080d0b] text-[#c2ccc7] text-xs py-2 px-4 sm:px-8 border-b border-white/10 transition-colors">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <a
-              href={`tel:${OFFICIAL_CONTACT_INFO.primaryPhone}`}
-              className="flex items-center gap-1.5 hover:text-[#7bb173] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#359540]" />
-              <span>{OFFICIAL_CONTACT_INFO.primaryPhone}</span>
-            </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {OFFICIAL_CONTACT_INFO.phones.map((phone, index) => (
+              <a
+                key={phone}
+                href={`tel:${phone.replace(/\s+/g, '')}`}
+                className={`items-center gap-1.5 hover:text-[#7bb173] transition-colors ${index === 0 ? 'flex' : 'hidden md:flex'}`}
+              >
+                {index === 0 ? <Phone className="w-3.5 h-3.5 text-[#359540]" /> : <span className="text-white/20">|</span>}
+                <span>{phone}</span>
+              </a>
+            ))}
             <span className="text-white/20 hidden sm:inline">|</span>
             <a
               href={`mailto:${OFFICIAL_CONTACT_INFO.primaryEmail}`}
@@ -85,17 +87,33 @@ export const Navbar: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo with dynamic light/dark variant */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#359540] rounded-lg"
-            aria-label="Adesewa Concept Ltd Home"
-          >
-            <img
-              src={isDark ? '/branding/logo-white.png' : '/branding/logo-primary.png'}
-              alt="Adesewa Concept Ltd Logo"
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
-            />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#359540] rounded-lg"
+              aria-label="Adesewa Concept Ltd Home"
+            >
+              <img
+                src={isDark ? '/branding/logo-white.png' : '/branding/logo-primary.png'}
+                alt="Adesewa Concept Ltd Logo"
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
+              />
+            </Link>
+            <span className="hidden h-8 w-px bg-[#dce3df] dark:bg-[#2a3b33] sm:block" aria-hidden="true" />
+            <a
+              href={OFFICIAL_CONTACT_INFO.aairiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center rounded-xl bg-white px-2 py-1 shadow-xs ring-1 ring-[#dce3df] dark:ring-[#2d473a]"
+              aria-label="AAIRI website — aairi.africa"
+            >
+              <img
+                src="/branding/aairi-logo.jpeg"
+                alt="AAIRI"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </a>
+          </div>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
@@ -181,13 +199,15 @@ export const Navbar: React.FC = () => {
 
           {/* Action CTAs: Restored clean layout */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link
-              to="/programmes/aairi"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white dark:bg-[#17241d] text-[#245240] dark:text-[#7bb173] border border-[#bbdecc]/60 dark:border-[#2d473a] hover:bg-[#f0f4f2] dark:hover:bg-[#1f3027] transition-colors shadow-xs"
+            <a
+              href={OFFICIAL_CONTACT_INFO.aairiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-white dark:bg-[#17241d] text-[#245240] dark:text-[#7bb173] border border-[#bbdecc]/60 dark:border-[#2d473a] hover:bg-[#f0f4f2] dark:hover:bg-[#1f3027] transition-colors shadow-xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#359540]" />
-              <span>AAIRI 2026/27</span>
-            </Link>
+              <img src="/branding/aairi-logo.jpeg" alt="" className="h-6 w-6 rounded object-cover" />
+              <span>aairi.africa</span>
+            </a>
             <Button
               href="/contact"
               variant="primary"

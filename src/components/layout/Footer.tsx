@@ -31,12 +31,15 @@ export const Footer: React.FC = () => {
                 <span>Initiate Engagement</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/programmes/aairi"
+              <a
+                href={OFFICIAL_CONTACT_INFO.aairiUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 transition-all"
               >
-                <span>Explore AAIRI</span>
-              </Link>
+                <span>aairi.africa</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </Container>
@@ -57,17 +60,19 @@ export const Footer: React.FC = () => {
                   />
                 </Link>
                 <span className="h-8 w-px bg-white/20 hidden sm:inline-block" aria-hidden="true" />
-                <Link
-                  to="/programmes/aairi"
+                <a
+                  href={OFFICIAL_CONTACT_INFO.aairiUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 shadow-sm hover:opacity-95 transition-opacity"
-                  aria-label="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                  aria-label="AAIRI website — aairi.africa"
                 >
                   <img
                     src="/branding/aairi-logo.jpeg"
-                    alt="AAIRI — African Agribusiness Investment & Recognition Initiative"
+                    alt="AAIRI — aairi.africa"
                     className="h-9 w-auto object-contain"
                   />
-                </Link>
+                </a>
               </div>
               <p className="text-sm text-[#e2e7e4] leading-relaxed max-w-sm">
                 Adesewa Concept Ltd (ACL) provides strategic and operational management support to agribusiness owners, bridging the gaps between farmers and capital, capability, and markets.
@@ -78,13 +83,14 @@ export const Footer: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-[#7bb173] shrink-0" />
                   <div className="flex flex-wrap gap-x-3">
-                    <a href={`tel:${OFFICIAL_CONTACT_INFO.primaryPhone}`} className="hover:text-white transition-colors">
-                      {OFFICIAL_CONTACT_INFO.primaryPhone}
-                    </a>
-                    <span>•</span>
-                    <a href={`tel:${OFFICIAL_CONTACT_INFO.secondaryPhone}`} className="hover:text-white transition-colors">
-                      {OFFICIAL_CONTACT_INFO.secondaryPhone}
-                    </a>
+                    {OFFICIAL_CONTACT_INFO.phones.map((phone, index) => (
+                      <span key={phone} className="inline-flex items-center gap-x-3">
+                        {index > 0 ? <span>•</span> : null}
+                        <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:text-white transition-colors">
+                          {phone}
+                        </a>
+                      </span>
+                    ))}
                   </div>
                 </div>
 
@@ -97,7 +103,14 @@ export const Footer: React.FC = () => {
 
                 <div className="flex items-center gap-3">
                   <Globe className="w-4 h-4 text-[#7bb173] shrink-0" />
-                  <span className="text-white font-medium">{OFFICIAL_CONTACT_INFO.websiteDomain}</span>
+                  <a
+                    href={OFFICIAL_CONTACT_INFO.aairiUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-white font-medium hover:underline"
+                  >
+                    aairi.africa
+                  </a>
                 </div>
               </div>
 
@@ -117,14 +130,26 @@ export const Footer: React.FC = () => {
                 <ul className="space-y-2.5">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        to={link.href}
-                        className="text-sm text-[#e2e7e4] hover:text-white transition-colors inline-flex items-center gap-1 group"
-                      >
-                        <span className="group-hover:translate-x-0.5 transition-transform">
-                          {link.label}
-                        </span>
-                      </Link>
+                      {link.isExternal ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-sm text-[#e2e7e4] hover:text-white transition-colors inline-flex items-center gap-1 group"
+                        >
+                          <span className="group-hover:translate-x-0.5 transition-transform">{link.label}</span>
+                          <ArrowUpRight className="w-3 h-3 opacity-70" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.href}
+                          className="text-sm text-[#e2e7e4] hover:text-white transition-colors inline-flex items-center gap-1 group"
+                        >
+                          <span className="group-hover:translate-x-0.5 transition-transform">
+                            {link.label}
+                          </span>
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -138,6 +163,14 @@ export const Footer: React.FC = () => {
               © {new Date().getFullYear()} Adesewa Concept Ltd (ACL). All rights reserved. Registered in Nigeria.
             </p>
             <div className="flex items-center gap-6">
+              <a
+                href={OFFICIAL_CONTACT_INFO.aairiUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                aairi.africa
+              </a>
               <Link to="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
