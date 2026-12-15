@@ -683,7 +683,7 @@ export const HomePage: React.FC = () => {
             subtitle="Adesewa Concept Ltd collaborates with institutional bodies, transatlantic trade councils, and enterprise technology innovators to build resilient African agribusiness value chains."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 mb-12">
             {STRATEGIC_PARTNERS.map((partner) => (
               <div
                 key={partner.id}

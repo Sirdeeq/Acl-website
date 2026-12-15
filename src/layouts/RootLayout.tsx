@@ -3,6 +3,9 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { WhatsAppFloatingButton } from '@/components/ui/WhatsAppFloatingButton'
+import { CookieConsent } from '@/components/privacy/CookieConsent'
+import { AnalyticsListener } from '@/components/analytics/AnalyticsListener'
+import { SiteUtilities } from '@/components/navigation/SiteUtilities'
 
 export const RootLayout: React.FC = () => {
   const { pathname } = useLocation()
@@ -19,7 +22,10 @@ export const RootLayout: React.FC = () => {
         <Outlet />
       </main>
       <Footer />
+      <SiteUtilities />
       <WhatsAppFloatingButton />
+      <CookieConsent />
+      <AnalyticsListener />
     </div>
   )
 }

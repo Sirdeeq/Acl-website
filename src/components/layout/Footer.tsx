@@ -174,6 +174,13 @@ export const Footer: React.FC = () => {
               <Link to="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
+              <button
+                type="button"
+                className="hover:text-white transition-colors"
+                onClick={() => window.dispatchEvent(new Event('acl:open-cookie-settings'))}
+              >
+                Cookie settings
+              </button>
               <Link to="/terms" className="hover:text-white transition-colors">
                 Terms of Use
               </Link>

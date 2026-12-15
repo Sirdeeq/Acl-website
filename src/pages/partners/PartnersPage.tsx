@@ -84,7 +84,7 @@ export const PartnersPage: React.FC = () => {
                     )}
                   </div>
 
-                  <h3 className="text-xl font-serif font-bold text-[#245240] dark:text-white mb-3">
+                  <h3 className="text-xl font-serif font-extrabold text-[#245240] dark:text-white mb-3">
                     {partner.name}
                   </h3>
 
@@ -115,14 +115,14 @@ export const PartnersPage: React.FC = () => {
                       </summary>
                       <div className="mt-3 space-y-2.5 text-xs text-[#4a5751] dark:text-[#a8b8b0] leading-relaxed">
                         {partner.profile.address && (
-                          <p><strong className="text-[#245240] dark:text-white">Address:</strong> {partner.profile.address}</p>
+                          <p><strong className="font-extrabold text-[#245240] dark:text-white">Address</strong><br />{partner.profile.address}</p>
                         )}
-                        <p><strong className="text-[#245240] dark:text-white">Training:</strong> {partner.profile.training}</p>
-                        <p><strong className="text-[#245240] dark:text-white">Consulting:</strong> {partner.profile.consulting}</p>
-                        <p><strong className="text-[#245240] dark:text-white">Success:</strong> {partner.profile.success}</p>
-                        <p><strong className="text-[#245240] dark:text-white">Skills &amp; Speaking:</strong> {partner.profile.skills}</p>
-                        <p><strong className="text-[#245240] dark:text-white">Awards:</strong> {partner.profile.awards}</p>
-                        <p><strong className="text-[#245240] dark:text-white">Education:</strong> {partner.profile.education}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Training</strong><br />{partner.profile.training}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Consulting</strong><br />{partner.profile.consulting}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Success</strong><br />{partner.profile.success}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Skills &amp; Speaking</strong><br />{partner.profile.skills}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Awards</strong><br />{partner.profile.awards}</p>
+                        <p><strong className="font-extrabold text-[#245240] dark:text-white">Education</strong><br />{partner.profile.education}</p>
                       </div>
                     </details>
                   )}

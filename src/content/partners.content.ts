@@ -23,38 +23,6 @@ export interface StrategicPartner {
 
 export const STRATEGIC_PARTNERS: StrategicPartner[] = [
   {
-    id: 'brainstorm-it',
-    name: 'Brainstorm IT Solutions',
-    fullName: 'Brainstorm IT Solutions Ltd',
-    role: 'Technology & Digital Infrastructure Partner',
-    category: 'Technology',
-    logo: '/branding/partners/brainstorm-it-solutions.png',
-    regOrLocation: 'RC 827030',
-    description:
-      'Brainstorm IT Solutions serves as the core technology and digital systems partner for Adesewa Concept Ltd, engineering the enterprise web architecture, secure digital registries, and platform solutions powering the AVC agribusiness ecosystem.',
-    highlights: [
-      'Digital infrastructure & platform engineering',
-      'Agribusiness database and member registry architecture',
-      'Secure enterprise technology deployment',
-    ],
-  },
-  {
-    id: 'commonwealth-pennsylvania',
-    name: 'Commonwealth of Pennsylvania',
-    fullName: 'Commonwealth of Pennsylvania, USA',
-    role: 'Institutional & Bilateral Trade Partner',
-    category: 'Institutional',
-    logo: '/branding/partners/commonwealth-of-pennsylvania.jpg',
-    regOrLocation: 'United States of America',
-    description:
-      'The Commonwealth of Pennsylvania collaborates with Adesewa Concept Ltd to advance transatlantic agricultural trade relationships, institutional linkages, and cross-border commercial opportunities connecting Pennsylvania and African agribusinesses.',
-    highlights: [
-      'Transatlantic agricultural trade dialogue & linkages',
-      'Institutional economic development cooperation',
-      'Cross-border commercial engagement and market access',
-    ],
-  },
-  {
     id: 'acbc',
     name: 'African & Caribbean Business Council',
     fullName: 'African & Caribbean Business Council (ACBC)',
@@ -68,6 +36,22 @@ export const STRATEGIC_PARTNERS: StrategicPartner[] = [
       'International trade missions and export development',
       'Bilateral commercial networks & investment forums',
       'Diaspora capital mobilization for agricultural value chains',
+    ],
+  },
+  {
+    id: 'avcc',
+    name: 'AVCC',
+    fullName: 'Agribusiness and Value Chain Community (AVCC)',
+    role: 'Agribusiness Community & Member Engagement Partner',
+    category: 'Institutional',
+    logo: '/branding/partners/avcc.png',
+    regOrLocation: 'Africa-wide community',
+    description:
+      'AVCC (Agribusiness and Value Chain Community) is ACL’s ongoing platform for agribusiness owner engagement, learning, and opportunity sharing across African value chains.',
+    highlights: [
+      'Value-chain clusters and member learning programmes',
+      'Continuing relationship with farmers and enterprises beyond events',
+      'Commodity networks including grains, tubers, poultry, aquaculture, and horticulture',
     ],
   },
   {
@@ -97,9 +81,56 @@ export const STRATEGIC_PARTNERS: StrategicPartner[] = [
         'Experienced domestic and international speaker, panel member, and lecturer—including “Africa & Its Emerging Markets” at Colgate University, FHI360 Entrepreneurship and Mentoring Conference (Gaborone, Botswana), Housatonic Community College, The WorkPlace, Inc., Health CareeRx Academy, Manchester Community College, NASAP Conference, Fairfield University, Central Connecticut State University, INROADS, AmeriCorps, The Hotchkiss School, New England Tour of Success, and Kingswood Oxford School.',
       awards:
         'The WorkPlace Inc. (Bridgeport, Connecticut, USA) Program Partner of the Year (2013, 2014, 2015) and African & Caribbean Business Council (Philadelphia, Pennsylvania, USA) Award for Entrepreneurship (2017).',
-      education:
-        'Bachelor of Arts degree in Economics from Colgate University, USA.',
+      education: 'Bachelor of Arts degree in Economics from Colgate University, USA.',
     },
+  },
+  {
+    id: 'brainstorm-it',
+    name: 'Brainstorm IT Solutions',
+    fullName: 'Brainstorm IT Solutions Ltd',
+    role: 'Technology & Digital Infrastructure Partner',
+    category: 'Technology',
+    logo: '/branding/partners/brainstorm-it-solutions.png',
+    regOrLocation: 'RC 827030',
+    description:
+      'Brainstorm IT Solutions serves as the core technology and digital systems partner for Adesewa Concept Ltd, engineering the enterprise web architecture, secure digital registries, and platform solutions powering the AVC agribusiness ecosystem.',
+    highlights: [
+      'Digital infrastructure & platform engineering',
+      'Agribusiness database and member registry architecture',
+      'Secure enterprise technology deployment',
+    ],
+  },
+  {
+    id: 'admin-director',
+    name: 'Adedoyin Raymond',
+    fullName: 'Adedoyin Raymond, Admin Director, Adesewa Concept Ltd',
+    role: 'Admin Director, Adesewa Concept Ltd',
+    category: 'Institutional',
+    logo: '/images/leadership/adedoyin-raymond.jpg',
+    regOrLocation: 'Adesewa Concept Ltd',
+    description:
+      'Adedoyin Raymond is Admin Director of Adesewa Concept Ltd. She supports AAIRI and AVC Summit delivery through programme administration, partner coordination, communications, and day-to-day secretariat operations.',
+    highlights: [
+      'Programme administration for Adesewa Concept Ltd',
+      'Partner coordination and secretariat operations',
+      'Communications support for AAIRI and the AVC Summit',
+    ],
+  },
+  {
+    id: 'commonwealth-pennsylvania',
+    name: 'Department of Community and Economic Development',
+    fullName: 'Department of Community and Economic Development (Pennsylvania, USA)',
+    role: 'Institutional & Bilateral Trade Partner',
+    category: 'Institutional',
+    logo: '/branding/partners/pennsylvania-business-pa.png',
+    regOrLocation: 'Pennsylvania, United States of America',
+    description:
+      'The Department of Community and Economic Development collaborates with Adesewa Concept Ltd to advance transatlantic agricultural trade relationships, institutional linkages, and cross-border commercial opportunities connecting Pennsylvania and African agribusinesses.',
+    highlights: [
+      'Transatlantic agricultural trade dialogue & linkages',
+      'Institutional economic development cooperation',
+      'Cross-border commercial engagement and market access',
+    ],
   },
 ]
 
