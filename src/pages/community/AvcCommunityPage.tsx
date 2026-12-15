@@ -21,13 +21,22 @@ export const AvcCommunityPage: React.FC = () => {
       <section className="pb-16 sm:pb-20 border-b border-[#dce3df] dark:border-[#1d2923]">
         <Container>
           <div className="max-w-4xl space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="green" size="md">
-                Ongoing Ecosystem Platform
-              </Badge>
-              <span className="text-xs font-semibold text-[#359540] dark:text-[#7bb173]">
-                Agribusiness and Value Chain (AVC) Community
-              </span>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-2 shadow-sm ring-1 ring-[#dce3df] dark:ring-[#1d2923]">
+                <img
+                  src={AVC_COMMUNITY.logoSrc}
+                  alt="AVCC — Agribusiness and Value Chain Community"
+                  className="max-h-16 w-auto object-contain"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Badge variant="green" size="md">
+                  Ongoing Ecosystem Platform
+                </Badge>
+                <span className="text-xs font-semibold text-[#359540] dark:text-[#7bb173]">
+                  AVCC — Agribusiness and Value Chain Community
+                </span>
+              </div>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#245240] dark:text-white leading-tight">
@@ -66,7 +75,7 @@ export const AvcCommunityPage: React.FC = () => {
         <Container>
           <SectionHeading
             badge="Community Structure"
-            title="How the AVC Community Delivers Value"
+            title="How AVCC Delivers Value"
             subtitle="Providing a continuing relationship beyond individual events, connecting members with services, peer learning, and commercial opportunities."
           />
 
@@ -197,7 +206,7 @@ export const AvcCommunityPage: React.FC = () => {
               size="lg"
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
-              Express Interest in Joining AVC Community
+              Express Interest in Joining AVCC
             </Button>
           </div>
         </Container>

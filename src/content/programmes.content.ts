@@ -95,11 +95,12 @@ export const AAIRI_PROGRAMME = {
 }
 
 export const AVC_COMMUNITY = {
-  name: 'AVC Community',
+  name: 'AVCC',
   fullName: 'Agribusiness and Value Chain Community',
+  logoSrc: '/images/community/avcc-logo.png',
   tagline: 'Connecting over 2,000 Agribusiness Owners Across 19 Nigerian States and Global Markets',
   summary:
-    'The Agribusiness and Value Chain (AVC) Community is ACL’s ongoing platform for agribusiness owner engagement, learning and opportunity sharing. It provides a continuing relationship beyond individual events, helping ACL understand members’ needs and connect them with relevant services, expertise and opportunities.',
+    'AVCC (Agribusiness and Value Chain Community) is ACL’s ongoing platform for agribusiness owner engagement, learning and opportunity sharing. It provides a continuing relationship beyond individual events, helping ACL understand members’ needs and connect them with relevant services, expertise and opportunities.',
   memberCount: '2,000+',
   stateCoverage: '19 States',
   summitYear: '2025',

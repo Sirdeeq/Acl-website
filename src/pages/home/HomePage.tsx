@@ -481,9 +481,18 @@ export const HomePage: React.FC = () => {
               <Badge variant="green" size="md">
                 Grassroots & Continental Network
               </Badge>
-              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#245240] dark:text-white leading-tight">
-                The Agribusiness and Value Chain (AVC) Community
-              </h2>
+              <div className="flex items-center gap-4">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-sm ring-1 ring-[#dce3df] dark:ring-[#1d2923]">
+                  <img
+                    src={AVC_COMMUNITY.logoSrc}
+                    alt="AVCC — Agribusiness and Value Chain Community"
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#245240] dark:text-white leading-tight">
+                  AVCC — Agribusiness and Value Chain Community
+                </h2>
+              </div>
               <p className="text-base text-[#4a5751] dark:text-[#a8b8b0] leading-relaxed">
                 {AVC_COMMUNITY.summary}
               </p>
